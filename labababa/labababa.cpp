@@ -53,3 +53,55 @@ void task3_batches() {
         std::cout << "\n";
     }
 }
+
+void task4_invert_dict() {
+    std::map<std::string, int> original = { { "a", 1 },{ "b", 2 },{ "c", 2 } };
+    std::map<int, std::vector<std::string>> inverted;
+    for (const auto& [key, value] : original)
+        inverted[value].push_back(key);
+    std::cout << "Инвертированный словарь:\n";
+    for (const auto& [value, keys] : inverted) {
+        std::cout << value << " -> ";
+        for (const auto& k : keys) std::cout << k << " ";
+        std::cout << "\n";
+    }
+}
+
+void task5_log_analysis() {
+    std::vector<std::string> logs = {
+        "192.168.1.1 200", "10.0.0.5 404", "192.168.1.1 200",
+        "172.16.0.1 200", "10.0.0.5 200", "8.8.8.8 500"
+    };
+    std::set<std::string> unique_ips;
+    std::map<std::string, int> status_200;
+    for (const auto& line : logs) {
+        std::string ip, status;
+        std::stringstream ss(line);
+        ss >> ip >> status;
+        unique_ips.insert(ip);
+        if (status == "200") status_200[ip]++;
+    }
+    std::cout << "Уникальные IP (" << unique_ips.size() << " шт.):\n";
+    for (const auto& ip : unique_ips) std::cout << "- " << ip << "\n";
+    std::cout << "\nУспешные запросы (200) по IP:\n";
+    for (const auto& [ip, count] : status_200)
+        std::cout << "- " << ip << ": " << count << " раз\n";
+}
+
+void task6_primes() {
+    int N = 20;
+    std::vector<int> primes;
+    int num = 2;
+    while (static_cast<int>(primes.size()) < N) {
+        bool is_prime = true;
+        for (int p : primes) {
+            if (p * p > num) break;
+            if (num % p == 0) { is_prime = false; break; }
+        }
+        if (is_prime) primes.push_back(num);
+        num++;
+    }
+    std::cout << "Первые 20 простых чисел:\n";
+    for (int p : primes) std::cout << p << " ";
+    std::cout << "\n";
+}
