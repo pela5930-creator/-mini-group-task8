@@ -105,3 +105,22 @@ void task6_primes() {
     for (int p : primes) std::cout << p << " ";
     std::cout << "\n";
 }
+
+int main() {
+    SetConsoleOutputCP(65001);
+    std::cout << "========== Лабораторная работа №8 ==========\n";
+    std::cout << "\n--- Задание 1: Инвентарь ---\n";
+    task1_inventory();
+    std::cout << "\n--- Задание 2: Общие слова ---\n";
+    task2_common_words();
+    std::cout << "\n--- Задание 3: Батчи ---\n";
+    task3_batches();
+    std::cout << "\n=== ПРОДВИНУТЫЙ УРОВЕНЬ ===\n";
+    std::cout << "\n--- Задание 4: Инверсия словаря ---\n";
+    task4_invert_dict();
+    std::cout << "\n--- Задание 5: Анализ логов ---\n";
+    task5_log_analysis();
+    std::cout << "\n--- Задание 6: Простые числа ---\n";
+    task6_primes();
+    return 0;
+}
