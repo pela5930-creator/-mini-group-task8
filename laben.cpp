@@ -23,3 +23,10 @@ void print_pending_tasks(const std::map<std::string, bool>& tasks) {
     for (const auto& task : get_pending_tasks(tasks))
         std::cout << "- " << task << "\n";
 }
+
+int main() {
+    std::cout << "=== Task Manager ===\n";
+    print_pending_tasks(tasks);
+    std::cin.get();
+    return 0;
+}
