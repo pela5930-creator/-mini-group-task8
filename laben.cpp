@@ -10,3 +10,16 @@ std::map<std::string, bool> tasks = {
     { "Wash dishes", false },
     { "Read a book", true }
 };
+
+std::vector<std::string> get_pending_tasks(const std::map<std::string, bool>& tasks) {
+    std::vector<std::string> pending;
+    for (const auto& [name, done] : tasks)
+        if (!done) pending.push_back(name);
+    return pending;
+}
+
+void print_pending_tasks(const std::map<std::string, bool>& tasks) {
+    std::cout << "Pending tasks:\n";
+    for (const auto& task : get_pending_tasks(tasks))
+        std::cout << "- " << task << "\n";
+}
